@@ -1,25 +1,61 @@
 import 'package:flutter/material.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../services/market_service.dart';
+import '../services/order_service.dart';
+
+import 'add_product_screen.dart';
+
 
 
 class MarketScreen extends StatefulWidget {
+
 
   const MarketScreen({super.key});
 
 
   @override
-  State<MarketScreen> createState() => _MarketScreenState();
+  State<MarketScreen> createState() =>
+      _MarketScreenState();
 
 }
+
+
 
 
 
 class _MarketScreenState extends State<MarketScreen> {
 
 
-  List<dynamic> prices = [];
+
+  final MarketService marketService =
+      MarketService();
+
+
+
+  final OrderService orderService =
+      OrderService();
+
+
+
+
+  // Temporary Supabase test user ID
+
+  static const String currentUserId =
+      "4dd0b7c3-fcb9-4490-a4e4-79017c1c9489";
+
+
+
+
+
+  List<dynamic> products = [];
+
+
 
   bool loading = true;
+
+
+
+
 
 
 
@@ -28,7 +64,7 @@ class _MarketScreenState extends State<MarketScreen> {
 
     super.initState();
 
-    fetchMarketPrices();
+    fetchProducts();
 
   }
 
@@ -36,37 +72,72 @@ class _MarketScreenState extends State<MarketScreen> {
 
 
 
-  Future<void> fetchMarketPrices() async {
+
+
+
+
+  // =====================================
+  // LOAD MARKET PRODUCTS
+  // =====================================
+
+
+  Future<void> fetchProducts() async {
 
 
     try {
 
 
-      final response = await Supabase
-          .instance
-          .client
-          .from('market_prices')
-          .select()
-          .order(
-            'created_at',
-            ascending: false,
-          );
+      print("Loading products...");
+
+
+
+      final data =
+          await marketService.getProducts();
+
+
+
+
+      print("Products received from API:");
+      print(data);
+
+
+
+      print("BEFORE SETSTATE");
+      print(data.length);
+
 
 
 
       setState(() {
 
-        prices = response;
+
+        products =
+            List<dynamic>.from(data);
+
+
 
         loading = false;
 
+
       });
+
+
+
+
+      print("AFTER SETSTATE");
+      print(products.length);
 
 
 
     } catch(e) {
 
 
+
+      print("PRODUCT ERROR:");
+      print(e);
+
+
+
       setState(() {
 
         loading = false;
@@ -74,15 +145,172 @@ class _MarketScreenState extends State<MarketScreen> {
       });
 
 
-      print(
-        "Market error: $e",
+
+    }
+
+
+  }
+
+
+
+
+
+
+
+
+
+  // =====================================
+  // OPEN ADD PRODUCT SCREEN
+  // =====================================
+
+
+  Future<void> openAddProduct() async {
+
+
+    await Navigator.push(
+
+
+      context,
+
+
+      MaterialPageRoute(
+
+
+        builder: (_) =>
+        const AddProductScreen(),
+
+
+      ),
+
+
+    );
+
+
+
+    fetchProducts();
+
+
+  }
+
+
+
+
+
+
+
+
+
+  // =====================================
+  // BUY PRODUCT
+  // =====================================
+
+
+  Future<void> buyProduct(dynamic product) async {
+
+
+
+    try {
+
+
+
+      final response =
+
+      await orderService.createOrder({
+
+
+
+        "buyer_id":
+
+        currentUserId,
+
+
+
+        "product_id":
+
+        product["id"],
+
+
+
+        "quantity":
+
+        1
+
+
+
+      });
+
+
+
+
+
+      ScaffoldMessenger.of(context)
+
+          .showSnackBar(
+
+
+        SnackBar(
+
+
+          content:
+
+          Text(
+
+            "${product["crop"]} order created",
+
+          ),
+
+
+        ),
+
+
       );
+
+
+
+
+      print(response);
+
+
+
+    }
+
+
+    catch(e){
+
+
+
+      ScaffoldMessenger.of(context)
+
+          .showSnackBar(
+
+
+        SnackBar(
+
+
+          content:
+
+          Text(
+
+            "Order failed: $e",
+
+          ),
+
+
+        ),
+
+
+      );
+
 
 
     }
 
 
   }
+
+
+
+
 
 
 
@@ -95,22 +323,72 @@ class _MarketScreenState extends State<MarketScreen> {
     return Scaffold(
 
 
+
       appBar: AppBar(
 
+
         title:
+
         const Text(
-          "Market Prices 💰",
+
+          "Marketplace",
+
         ),
 
 
+
         backgroundColor:
+
         Colors.green,
 
 
+
         foregroundColor:
+
         Colors.white,
 
+
+
+        actions: [
+
+
+
+          IconButton(
+
+
+            icon:
+
+            const Icon(
+
+              Icons.add,
+
+            ),
+
+
+
+            tooltip:
+
+            "Sell Produce",
+
+
+
+            onPressed:
+
+            openAddProduct,
+
+
+
+          )
+
+
+        ],
+
+
       ),
+
+
+
+
 
 
 
@@ -119,128 +397,380 @@ class _MarketScreenState extends State<MarketScreen> {
       body:
 
 
+
+
       loading
 
+
+
       ?
+
+
 
       const Center(
 
         child:
+
         CircularProgressIndicator(),
 
       )
 
 
 
+
+
+
+
       :
 
+      products.isEmpty
 
-      prices.isEmpty
 
 
       ?
 
-      const Center(
+
+
+      Center(
+
 
         child:
+
         Text(
-          "No market data available",
+
+
+          "Products count = ${products.length}",
+
+
+
+          style:
+
+          const TextStyle(
+
+            fontSize:
+
+            20,
+
+          ),
+
+
         ),
+
 
       )
 
 
 
+
+
+
+
       :
 
 
-      ListView.builder(
 
-
-        itemCount:
-        prices.length,
+      RefreshIndicator(
 
 
 
-        itemBuilder:
-        (context,index){
+        onRefresh:
 
-
-          final item =
-          prices[index];
+        fetchProducts,
 
 
 
-          return Card(
 
+        child:
 
-            margin:
-            const EdgeInsets.symmetric(
-
-              horizontal:12,
-
-              vertical:6,
-
-            ),
+        ListView.builder(
 
 
 
-            child:
-            ListTile(
+          itemCount:
+
+          products.length,
 
 
-              leading:
-              const Icon(
 
-                Icons.trending_up,
 
-                color:
-                Colors.green,
+          itemBuilder:
+
+          (context,index){
+
+
+
+            final item =
+
+            products[index];
+
+
+
+
+
+            return Card(
+
+
+
+              margin:
+
+              const EdgeInsets.symmetric(
+
+                horizontal:12,
+
+                vertical:8,
 
               ),
 
 
 
-              title:
-              Text(
+              elevation:
 
-                item['crop'] ?? '',
+              3,
 
-                style:
-                const TextStyle(
 
-                  fontWeight:
-                  FontWeight.bold,
+
+
+              child:
+
+              ListTile(
+
+
+
+
+
+                leading:
+
+                const CircleAvatar(
+
+
+
+                  backgroundColor:
+
+                  Colors.green,
+
+
+
+                  child:
+
+                  Icon(
+
+                    Icons.agriculture,
+
+                    color:
+
+                    Colors.white,
+
+                  ),
+
 
                 ),
 
+
+
+
+
+
+                title:
+
+                Text(
+
+
+                  item["crop"] ?? "",
+
+
+                  style:
+
+                  const TextStyle(
+
+
+                    fontWeight:
+
+                    FontWeight.bold,
+
+
+
+                    fontSize:
+
+                    18,
+
+
+                  ),
+
+
+                ),
+
+
+
+
+
+
+
+                subtitle:
+
+                Column(
+
+
+
+                  crossAxisAlignment:
+
+                  CrossAxisAlignment.start,
+
+
+
+                  children: [
+
+
+
+                    const SizedBox(
+
+                      height:8,
+
+                    ),
+
+
+
+
+                    Text(
+
+                      item["description"] ?? "",
+
+                    ),
+
+
+
+
+
+                    Text(
+
+                      "Quantity: ${item["quantity"]} ${item["unit"]}",
+
+                    ),
+
+
+
+
+
+                    Text(
+
+                      "Price: UGX ${item["price_per_unit"]}/${item["unit"]}",
+
+                    ),
+
+
+
+
+
+
+                    Text(
+
+                      "Region: ${item["region"]}",
+
+                    ),
+
+
+
+
+
+                    Text(
+
+                      "Status: ${item["status"]}",
+
+                    ),
+
+
+
+                  ],
+
+
+
+                ),
+
+
+
+
+
+
+
+
+                trailing:
+
+
+                ElevatedButton(
+
+
+
+                  onPressed:
+
+
+                  () => buyProduct(item),
+
+
+
+
+
+                  style:
+
+                  ElevatedButton.styleFrom(
+
+
+                    backgroundColor:
+
+                    Colors.green,
+
+
+                  ),
+
+
+
+
+                  child:
+
+                  const Text(
+
+
+                    "Buy",
+
+
+                    style:
+
+                    TextStyle(
+
+                      color:
+
+                      Colors.white,
+
+                    ),
+
+
+                  ),
+
+
+
+                ),
+
+
+
+
+
               ),
 
 
 
-              subtitle:
-              Text(
-
-                "District: ${item['district']}\n"
-
-                "Price: UGX ${item['price']}\n"
-
-                "Date: ${item['date_recorded']}",
-
-              ),
+            );
 
 
 
-            ),
+          },
 
 
-          );
 
+        ),
 
-        },
 
 
       ),
+
+
 
 
     );
