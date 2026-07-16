@@ -13,7 +13,6 @@ class MarketService {
   Future<List<dynamic>> getProducts() async {
 
 
-    // DEBUG: confirms Flutter is using this file
     print("🔥 NEW MARKET SERVICE RUNNING");
 
 
@@ -37,7 +36,6 @@ class MarketService {
 
     print("BODY:");
     print(response.body);
-
 
 
 
@@ -66,17 +64,9 @@ class MarketService {
       }
 
 
-      else{
-
-
-        throw Exception(
-
-          "API did not return a list"
-
-        );
-
-
-      }
+      throw Exception(
+        "API did not return a list"
+      );
 
 
     }

@@ -39,6 +39,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 
 
+
   @override
   void initState(){
 
@@ -75,6 +76,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
 
     catch(e){
+
+
+      debugPrint(
+        "Profile error: $e"
+      );
 
 
       setState(() {
@@ -121,6 +127,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 
 
+
   @override
   Widget build(BuildContext context){
 
@@ -130,291 +137,595 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
       appBar: AppBar(
 
-        title: const Text(
+
+        title:
+
+        const Text(
+
           "Farmer Profile",
+
         ),
 
-        backgroundColor: Colors.green,
 
-        foregroundColor: Colors.white,
+        backgroundColor:
+
+        Colors.green,
+
+
+        foregroundColor:
+
+        Colors.white,
+
 
       ),
 
 
 
 
-      body: loading
+
+      body:
 
 
-      ? const Center(
-
-          child:CircularProgressIndicator(),
-
-        )
+      loading
 
 
-
-      : farmer == null
-
-
-      ? const Center(
-
-          child:Text(
-            "Profile not found",
-          ),
-
-        )
+      ?
 
 
+      const Center(
 
-      : SingleChildScrollView(
+        child:
 
+        CircularProgressIndicator(),
 
-          padding: const EdgeInsets.all(20),
-
-
-
-          child: Column(
-
-
-            children:[
-
-
-
-              const CircleAvatar(
-
-                radius:45,
-
-                backgroundColor:Colors.green,
-
-                child:Icon(
-
-                  Icons.person,
-
-                  size:50,
-
-                  color:Colors.white,
-
-                ),
-
-              ),
+      )
 
 
 
 
-              const SizedBox(height:25),
+
+      :
+
+
+      farmer == null
+
+
+      ?
+
+
+      const Center(
+
+        child:
+
+        Text(
+
+          "Profile not found",
+
+        ),
+
+      )
 
 
 
 
-              profileItem(
+
+      :
+
+
+      SingleChildScrollView(
+
+
+        padding:
+
+        const EdgeInsets.all(20),
+
+
+
+
+        child:
+
+
+        Column(
+
+
+
+          children:[
+
+
+
+
+            const CircleAvatar(
+
+
+              radius:45,
+
+
+              backgroundColor:
+
+              Colors.green,
+
+
+              child:
+
+              Icon(
+
 
                 Icons.person,
 
-                "Name",
 
-                farmer!['name'],
+                size:50,
+
+
+                color:
+
+                Colors.white,
+
 
               ),
 
 
-
-
-              profileItem(
-
-                Icons.email,
-
-                "Email",
-
-                farmer!['email'],
-
-              ),
-
-
-
-
-              profileItem(
-
-                Icons.location_on,
-
-                "Region",
-
-                farmer!['region'],
-
-              ),
-
-
-
-
-              profileItem(
-
-                Icons.agriculture,
-
-                "Farm Size",
-
-                farmer!['farm_size'],
-
-              ),
+            ),
 
 
 
 
 
-              const SizedBox(height:25),
+
+            const SizedBox(
+
+              height:25,
+
+            ),
 
 
 
 
-              const Align(
 
-                alignment: Alignment.centerLeft,
 
-                child: Text(
+            profileItem(
 
-                  "Farmer Tools",
 
-                  style: TextStyle(
+              Icons.person,
 
-                    fontSize:20,
 
-                    fontWeight:FontWeight.bold,
+              "Name",
 
-                  ),
+
+              farmer!['name'],
+
+
+            ),
+
+
+
+
+
+            profileItem(
+
+
+              Icons.email,
+
+
+              "Email",
+
+
+              farmer!['email'],
+
+
+            ),
+
+
+
+
+
+            profileItem(
+
+
+              Icons.location_on,
+
+
+              "Region",
+
+
+              farmer!['region'],
+
+
+            ),
+
+
+
+
+
+            profileItem(
+
+
+              Icons.agriculture,
+
+
+              "Farm Size",
+
+
+              farmer!['farm_size'],
+
+
+            ),
+
+
+
+
+
+
+
+            const SizedBox(
+
+              height:25,
+
+            ),
+
+
+
+
+
+
+            const Align(
+
+
+              alignment:
+
+              Alignment.centerLeft,
+
+
+              child:
+
+              Text(
+
+
+                "Farmer Tools",
+
+
+                style:
+
+                TextStyle(
+
+
+                  fontSize:20,
+
+
+                  fontWeight:
+
+                  FontWeight.bold,
+
 
                 ),
 
-              ),
-
-
-
-
-
-              const SizedBox(height:10),
-
-
-
-
-
-              profileButton(
-
-                context,
-
-                Icons.history,
-
-                "Disease History",
-
-                const HistoryScreen(),
 
               ),
 
 
-
-
-              profileButton(
-
-                context,
-
-                Icons.analytics,
-
-                "Farm Analytics",
-
-                const AnalyticsScreen(),
-
-              ),
-
-
-
-
-              profileButton(
-
-                context,
-
-                Icons.settings,
-
-                "Settings",
-
-                const SettingsScreen(),
-
-              ),
-
-
-
-
-              profileButton(
-
-                context,
-
-                Icons.payment,
-
-                "Payments",
-
-                const PaymentsScreen(),
-
-              ),
+            ),
 
 
 
 
 
-              const SizedBox(height:25),
+
+            const SizedBox(
+
+              height:10,
+
+            ),
 
 
 
 
 
-              SizedBox(
 
-                width:double.infinity,
-
-                height:55,
+            profileButton(
 
 
-
-                child:ElevatedButton(
-
-
-                  onPressed:logout,
+              context,
 
 
+              Icons.history,
 
-                  style:ElevatedButton.styleFrom(
 
-                    backgroundColor:Colors.red,
+              "Disease History",
+
+
+              const HistoryScreen(),
+
+
+            ),
+
+
+
+
+
+
+            profileButton(
+
+
+              context,
+
+
+              Icons.analytics,
+
+
+              "Farm Analytics",
+
+
+              const AnalyticsScreen(),
+
+
+            ),
+
+
+
+
+
+
+            profileButton(
+
+
+              context,
+
+
+              Icons.settings,
+
+
+              "Settings",
+
+
+              const SettingsScreen(),
+
+
+            ),
+
+
+
+
+
+
+            // ==============================
+            // PAYMENTS UPDATED
+            // ==============================
+
+
+            Card(
+
+
+              child:
+
+              ListTile(
+
+
+
+                leading:
+
+                const Icon(
+
+
+                  Icons.payment,
+
+
+                  color:
+
+                  Colors.green,
+
+
+                ),
+
+
+
+
+
+                title:
+
+                const Text(
+
+
+                  "Payments",
+
+
+                  style:
+
+                  TextStyle(
+
+
+                    fontWeight:
+
+                    FontWeight.bold,
+
 
                   ),
 
 
+                ),
 
-                  child:const Text(
 
-                    "LOGOUT",
 
-                    style:TextStyle(
 
-                      color:Colors.white,
+
+                trailing:
+
+                const Icon(
+
+
+                  Icons.arrow_forward_ios,
+
+
+                ),
+
+
+
+
+
+
+                onTap:(){
+
+
+
+                  Navigator.push(
+
+
+                    context,
+
+
+
+                    MaterialPageRoute(
+
+
+                      builder: (_) => PaymentsScreen(
+
+
+                        farmerId:
+
+                        farmer!['id'],
+
+
+                      ),
+
 
                     ),
 
-                  ),
+
+                  );
+
+
+
+                },
+
+
+
+              ),
+
+
+            ),
+
+
+
+
+
+
+            const SizedBox(
+
+              height:25,
+
+            ),
+
+
+
+
+
+
+
+            SizedBox(
+
+
+
+              width:
+
+              double.infinity,
+
+
+
+              height:
+
+              55,
+
+
+
+
+
+
+              child:
+
+              ElevatedButton(
+
+
+
+                onPressed:
+
+                logout,
+
+
+
+
+
+
+                style:
+
+                ElevatedButton.styleFrom(
+
+
+                  backgroundColor:
+
+                  Colors.red,
 
 
                 ),
 
-              )
 
 
 
-            ],
 
-          ),
+
+                child:
+
+                const Text(
+
+
+
+                  "LOGOUT",
+
+
+
+                  style:
+
+                  TextStyle(
+
+
+                    color:
+
+                    Colors.white,
+
+
+                  ),
+
+
+
+                ),
+
+
+
+              ),
+
+
+
+            )
+
+
+
+
+
+          ],
+
+
 
         ),
+
+
+
+      ),
+
 
 
     );
 
 
   }
+
+
 
 
 
@@ -423,72 +734,119 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget profileButton(
 
+
       BuildContext context,
+
 
       IconData icon,
 
+
       String title,
+
 
       Widget page,
 
+
   ){
+
 
 
     return Card(
 
 
-      child:ListTile(
+      child:
+
+      ListTile(
 
 
-        leading:Icon(
+
+        leading:
+
+        Icon(
+
 
           icon,
 
-          color:Colors.green,
+
+          color:
+
+          Colors.green,
+
 
         ),
 
 
 
-        title:Text(
+
+
+        title:
+
+        Text(
+
 
           title,
 
-          style:const TextStyle(
 
-            fontWeight:FontWeight.bold,
+          style:
+
+          const TextStyle(
+
+
+            fontWeight:
+
+            FontWeight.bold,
+
 
           ),
 
+
         ),
 
 
 
-        trailing:const Icon(
+
+
+
+        trailing:
+
+        const Icon(
+
 
           Icons.arrow_forward_ios,
 
+
         ),
+
+
 
 
 
         onTap:(){
 
 
+
           Navigator.push(
+
 
             context,
 
+
+
             MaterialPageRoute(
+
 
               builder:(context)=>page,
 
+
             ),
+
 
           );
 
 
+
         },
+
 
 
       ),
@@ -498,6 +856,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 
   }
+
 
 
 
@@ -507,44 +866,74 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   Widget profileItem(
 
+
       IconData icon,
+
 
       String title,
 
+
       String? value,
 
+
   ){
+
 
 
     return Card(
 
 
-      child:ListTile(
+      child:
+
+      ListTile(
 
 
-        leading:Icon(
+
+        leading:
+
+        Icon(
+
 
           icon,
 
-          color:Colors.green,
+
+          color:
+
+          Colors.green,
+
 
         ),
 
 
-        title:Text(title),
 
 
-        subtitle:Text(
+
+        title:
+
+        Text(title),
+
+
+
+
+
+        subtitle:
+
+        Text(
+
 
           value ?? "Not available",
 
+
         ),
+
 
 
       ),
 
 
+
     );
+
 
 
   }
