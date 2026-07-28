@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../services/profile_service.dart';
 
-import 'login_screen.dart';
 import 'history_screen.dart';
 import 'analytics_screen.dart';
 import 'settings_screen.dart';
@@ -609,100 +609,261 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             const SizedBox(
 
-              height:25,
+  height:25,
 
-            ),
+),
 
 
 
+// ==============================
+// TEMP CLEAR SUPABASE SESSION
+// ==============================
 
+SizedBox(
 
+  width:
+  double.infinity,
 
+  height:
+  55,
 
-            SizedBox(
 
+  child:
 
+  ElevatedButton(
 
-              width:
+    onPressed: () async {
 
-              double.infinity,
 
+      await Supabase.instance.client.auth.signOut();
 
 
-              height:
+      debugPrint(
+        "SIGNED OUT"
+      );
 
-              55,
 
+      if(!mounted) return;
 
 
+      ScaffoldMessenger.of(context).showSnackBar(
 
+        const SnackBar(
 
+          content:
 
-              child:
+          Text(
 
-              ElevatedButton(
+            "Session cleared. Login again.",
 
+          ),
 
+        ),
 
-                onPressed:
+      );
 
-                logout,
 
+    },
 
 
+    style:
 
+    ElevatedButton.styleFrom(
 
+      backgroundColor:
 
-                style:
+      Colors.orange,
 
-                ElevatedButton.styleFrom(
+    ),
 
 
-                  backgroundColor:
 
-                  Colors.red,
+    child:
 
+    const Text(
 
-                ),
+      "CLEAR SESSION",
 
 
+      style:
 
+      TextStyle(
 
+        color:
 
+        Colors.white,
 
-                child:
+      ),
 
-                const Text(
+    ),
 
 
+  ),
 
-                  "LOGOUT",
+),
 
 
 
-                  style:
 
-                  TextStyle(
+const SizedBox(
 
+  height:15,
 
-                    color:
+),
 
-                    Colors.white,
 
 
-                  ),
 
+// ==============================
+// NORMAL LOGOUT
+// ==============================
 
+SizedBox(
 
-                ),
+  width:
+  double.infinity,
 
+  height:
+  55,
 
 
-              ),
+  child:
 
+  ElevatedButton(
 
+    onPressed:
 
-            )
+    logout,
+
+
+    style:
+
+    ElevatedButton.styleFrom(
+
+      backgroundColor:
+
+      Colors.red,
+
+    ),
+
+
+    child:
+
+    const Text(
+
+      "LOGOUT",
+
+
+      style:
+
+      TextStyle(
+
+        color:
+
+        Colors.white,
+
+      ),
+
+    ),
+
+  ),
+
+)
+
+            
+
+            
+
+
+
+
+
+
+
+            
+
+
+
+              
+
+              
+
+
+
+              
+
+              
+
+
+
+
+
+
+              
+
+              
+
+
+
+                
+
+                
+
+
+
+
+
+
+                
+
+                
+
+
+                  
+
+                  
+
+
+                
+
+
+
+
+
+
+                
+
+                
+
+
+
+                  
+
+
+
+                  
+
+                  
+
+
+                  
+
+                    
+
+
+                  
+
+
+
+                
+
+
+
+              
+
+
+
+            
 
 
 
